@@ -1,0 +1,132 @@
+# ================== Start of ATM ==================
+
+# import datetime
+# Ye library use hoti hai taake har transaction ke sath date aur time record ho sake.
+
+# import random
+# Random starting balance generate karne ke liye use hota hai.
+
+# print("=== Meezan Bank ATM ===")
+# ATM ka welcome message display hota hai.
+
+# BILL_CHARGE = 15
+# Receipt generate karne ke liye fixed charge 15 Rs.
+
+# INTERBANK_CHARGE = 30
+# Agar card other bank ka ho to har transaction par 30 Rs extra charge.
+
+# users = {}
+# Ye dictionary me har user ka account details store hota hai:
+# balance aur transactions list.
+
+# ---------------- Helper Functions ---------------- #
+
+# def ask_yes_no(prompt):
+# User se sirf 'y' ya 'n' input le.
+# Agar user kuch aur deta hai to repeat hota hai.
+# Lowercase me convert hota hai taake 'Y' ya 'N' bhi accept ho.
+
+# def print_receipt(card, operation, amount, extra):
+# Receipt print karne ka function
+# - Sabse pehle check hota hai ke balance sufficient hai ya nahi (Bill charge ke liye)
+# - Agar sufficient hai to 15 Rs deduct hota hai
+# - Transaction history me record hota hai: "Bill charge 15 Rs"
+# - Professional receipt format me print hoti hai:
+#   Bank Name, Card Number, Operation, Transaction Amount, Extra Charges, Bill Charges, Remaining Balance, Date & Time
+
+# def apply_interbank_charge(card):
+# Agar user other bank ka card use karta hai:
+# - 30 Rs deduct hota hai
+# - Transaction history me record hota hai
+
+# ---------------- Card & PIN Handling ---------------- #
+
+# def detect_card_type():
+# - User se card type select karwata hai
+# - 1 = Meezan Bank, 2 = Other Bank
+# - Agar 2 select kare to notice print hota hai: interbank charges apply honge
+# - Invalid input par repeat hota hai
+
+# def get_card_number():
+# - User se card number input le
+# - Agar card dictionary me nahi hai:
+#   - Random balance generate hota hai (500-15000 Rs)
+#   - Account initialize hota hai: balance aur transactions list
+#   - Transaction list me first entry hoti hai: "Account initialized with balance ..."
+#   - Success message print hota hai
+
+# def get_pin():
+# - User se 4-digit PIN input le
+# - Agar PIN invalid format ka ho (length !=4 ya non-digit) to error message print hota hai
+# - Loop repeat hota hai jab tak valid PIN na mile
+# - PIN accepted message print hota hai
+
+# ---------------- ATM Operations ---------------- #
+
+# def deposit(card, card_type):
+# - User deposit amount input karta hai
+# - Balance update hota hai
+# - Transaction history me record hota hai: "Deposited ..."
+# - Agar card other bank ka ho to interbank charges deduct hota hai
+# - Deposit successful message aur current balance print hota hai
+# - Receipt option poocha jata hai (15 Rs charge)
+# - Receipt print hoti hai agar user 'y' enter kare
+
+# def withdraw(card, card_type):
+# - User withdrawal amount input karta hai
+# - Total calculate hota hai (amount + interbank charges)
+# - Agar balance insufficient hai to transaction fail
+# - Balance deduct hota hai
+# - Transaction history update hoti hai
+# - Cash collect message print hota hai
+# - Receipt option poocha jata hai
+
+# def transfer(card, card_type):
+# - User recipient account number aur transfer amount input karta hai
+# - Total calculate hota hai (amount + interbank charges)
+# - Agar balance insufficient hai to transaction fail
+# - Balance deduct hota hai
+# - Transaction history update hoti hai
+# - Interbank charges deduct hote hain agar other bank card
+# - Transfer successful message print hota hai
+# - Receipt option poocha jata hai
+
+# def check_balance(card):
+# - Current balance print hota hai
+# - Transaction history me record hota hai: "Balance inquiry"
+# - User se poocha jata hai: transaction history dekhni hai ya nahi
+# - Agar 'y' enter kare to poori transaction list print hoti hai
+
+# def mini_statement(card):
+# - Last 5 transactions print hoti hain
+# - Agar transactions nahi hain to "No transactions available" print hota hai
+# - Professional format me print hota hai
+
+# ---------------- Menu ---------------- #
+
+# def atm_menu(card, card_type):
+# - ATM ka main menu loop
+# - Menu options:
+#   1. Transfer Money → transfer()
+#   2. Withdraw Cash → withdraw()
+#   3. Check Balance → check_balance()
+#   4. Deposit Money → deposit()
+#   5. Mini Statement → mini_statement()
+#   6. Exit → loop break
+# - Invalid option enter karne par error message
+
+# ---------------- Main ---------------- #
+
+# def main():
+# - detect_card_type() call hota hai
+# - get_card_number() call hota hai
+# - get_pin() call hota hai
+# - atm_menu() call hota hai
+
+# main()
+# Program start hota hai
+# User multiple transactions kar sakta hai:
+# Deposit, Withdraw, Transfer, Check Balance, Mini Statement
+# Receipt option professional format me print hoti hai
+# Interbank charges aur bill charges automatically deduct hote hain
+# Random starting balance generate hota hai per card per program run
